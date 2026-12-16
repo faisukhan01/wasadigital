@@ -1,19 +1,20 @@
 <div align="center">
 
-<img src="docs/assets/wasa-logo-original.png" width="120" alt="WASA Lahore emblem" style="border-radius:12px">
+<img src="public/brand/wasa-logo-original.png" width="110" alt="WASA Lahore emblem" style="border-radius:14px">
 
 # WASA Digital
 
 ### Smart Water. Smarter Cities.
 
-**The integrated digital platform of the Water & Sanitation Agency, Lahore** — complaint cell, billing,
-tanker dispatch, water quality and GIS-based network operations, replaced by one civic operating system.
+**The integrated digital platform of the Water & Sanitation Agency, Lahore** — the complaint cell,
+billing, tanker dispatch, water quality and GIS-based network operations of a city utility, replaced
+by one civic operating system.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0066CC?style=for-the-badge&logo=github)](https://faisukhan01.github.io/wasa/)
-[![Next.js](https://img.shields.io/badge/Next.js-14+-000000?style=for-the-badge&logo=next.js)](#technology)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript)](#technology)
-[![PostgreSQL + PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-336791?style=for-the-badge&logo=postgresql)](#technology)
-[![Government of Punjab](https://img.shields.io/badge/Government_of_Punjab-HUD%26PHE-003366?style=for-the-badge)](#about-the-project)
+[![Live App](https://img.shields.io/badge/Live_App-wasa--sigma.vercel.app-0066CC?style=for-the-badge&logo=vercel)](https://wasa-sigma.vercel.app/)
+[![Next.js 14](https://img.shields.io/badge/Next.js-14_App_Router-000000?style=for-the-badge&logo=next.js)](#technology)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178C6?style=for-the-badge&logo=typescript)](#technology)
+[![Prisma + SQLite](https://img.shields.io/badge/Prisma-SQLite-336791?style=for-the-badge&logo=prisma)](#technology)
+[![Government of Punjab](https://img.shields.io/badge/Government_of_Punjab-HUD%26PHE-003366?style=for-the-badge)](#-the-ask)
 
 *Business Proposal · December 2026 · Lahore, Punjab*
 
@@ -21,46 +22,46 @@ tanker dispatch, water quality and GIS-based network operations, replaced by one
 
 ---
 
-> **The one-line pitch.** A city's water infrastructure should not depend on disconnected records, delayed
-> information and reactive maintenance. WASA Digital brings infrastructure data, engineering intelligence
-> and modern software together — every connection, complaint, tube well and filtration plant of Lahore
-> recorded, tracked and resolved on time.
+> **The one-line pitch.** A city's water infrastructure should not depend on disconnected records,
+> delayed information and reactive maintenance. WASA Digital brings infrastructure data, engineering
+> intelligence and modern software together — every connection, complaint, tube well and filtration
+> plant of Lahore recorded, tracked and resolved on time.
 
-## Live demo — sign in and click through
+## ▶ Run it
 
-The full platform ships as an **interactive single-page demo**: the public landing site, the sign-in
-experience and all three role portals with a realistic seeded dataset — 124 citizens, 210+ complaints
-across Lahore's eleven towns, 60 tube wells, 25 filtration plants, 15 tankers, live lab results and a
-failing E. coli sample that has already triggered the auto-complaint workflow.
+```bash
+npm install            # installs deps + generates the Prisma client
+npm run db:setup       # creates prisma/dev.db and seeds the full demonstration dataset
+npm run dev            # http://localhost:3000
+```
 
-| Portal | Employee / Citizen | Password | Lands on |
+`npm run build && npm start` for a production build. The seeded SQLite database (`prisma/dev.db`) is
+committed, so clones and hosted builds boot with the complete dataset already in place.
+
+### Demo accounts (also listed quietly under the sign-in card)
+
+| Portal | Login | Password | Lands on |
 |---|---|---|---|
 | 🧑‍💼 **Officer Command** | `EMP-1001` | `wasa2026` | Command dashboard — KPIs, live feed, heat map |
 | 🦺 **Field Crew** | `EMP-1042` | `crew2026` | Today's route — SLA timers, job flow |
-| 🏠 **Citizen** | `35202-1010101-1` | `lahore2026` | Outstanding bill, complaints, bills, tanker |
-
-<div align="center">
-
-**[▶ Open the live demo](https://faisukhan01.github.io/wasa/)** · demo accounts are also listed quietly under the sign-in card.
-
-</div>
+| 🏠 **Citizen** | `35202-1010101-1` | `lahore2026` | Outstanding bill, complaints, notices |
 
 ## Screens
 
 | | |
 |---|---|
-| ![Landing hero](docs/screenshots/landing-hero.png) | ![Command dashboard](docs/screenshots/admin-dashboard.png) |
+| ![Landing](.github/assets/landing.png) | ![Command dashboard](.github/assets/admin-dashboard.png) |
 | *Public landing — real-footage hero, count-up stat strip* | *Officer command portal — the mission control* |
-| ![GIS map](docs/screenshots/admin-gis.png) | ![Citizen portal](docs/screenshots/citizen-home.png) |
-| *GIS registry — pipelines, tube wells, plants, complaints* | *Citizen portal — bill, complaints, notices* |
-| ![Field crew](docs/screenshots/crew-today.png) | ![Water quality lab](docs/screenshots/admin-quality-lab.png) |
-| *Field crew — today's route with SLA clocks* | *Quality lab — failing samples auto-raise complaints* |
+| ![GIS](.github/assets/admin-gis.png) | ![Citizen portal](.github/assets/citizen-home.png) |
+| *GIS registry — pipelines, tube wells, plants, valves, complaints* | *Citizen portal — bill, complaints, notices* |
+| ![Crew](.github/assets/crew-today.png) | ![Mobile citizen](.github/assets/mobile-citizen.png) |
+| *Field crew — today's route with SLA clocks* | *Mobile — 390px, no horizontal overflow* |
 
 ## About the project
 
-Municipal water authorities in Punjab run on paper: separate departmental records, manual inspections,
-delayed maintenance reporting and fragmented operational information. The consequences are the seven
-operational problems this project was built against — taken directly from the business proposal:
+Municipal water authorities run on paper: separate departmental records, manual inspections, delayed
+maintenance reporting and fragmented operational information. The consequences are the seven
+operational problems this platform was built against — taken directly from the business proposal:
 
 | # | The problem (slide 3) | Domain |
 |---|---|---|
@@ -81,31 +82,30 @@ recommendations are always reviewed and approved by authorised engineers.
 
 ## Three portals, one operating system
 
-| Portal | Audience | Feel | Route map |
-|---|---|---|---|
-| **Citizen** | Households | Clean, WhatsApp-era-simple self-service | Overview · complaints (guided form, SLA countdown, photo evidence) · bills + mock gateway (JazzCash / EasyPaisa / card / challan) · tanker tracking · locality water quality · connection profile |
-| **Field Crew** | Line-men, valve-men, meter readers | Fast, mobile-first, task-driven | Today's route (priority + SLA timers) · job detail (accept → en route → on-site → resolved with photo evidence + materials) · meter reading entry with anomaly flags · materials store · duty roster |
-| **Officer / Admin** | SDOs, XENs, control room | Dense, live, operational — mission control | Command dashboard (8-tile KPI strip, live event feed, charts, heat grid) · triage queue (bulk assign / reassign / escalate) · live dispatch · asset registry (tube wells, plants, pipelines, valves) · full GIS map with layer toggles · billing runs & defaulters · quality lab (sample intake → auto-complaint on fail) · tanker fleet board · flood control room (rainfall, pumps, hotspots, de-silting) · staff & crews · analytics + CSV export · notice board composer |
+| Portal | Audience | Route map |
+|---|---|---|
+| **Citizen** | Households | Overview · complaints (guided form, SLA countdown, photo evidence) · bills + simulated gateway (JazzCash / EasyPaisa / card / challan) with receipts · tanker tracking · locality water quality · connection profile |
+| **Field Crew** | Line-men, valve-men, meter readers | Today's route (priority + SLA timers) · job flow (accept → en route → on-site → resolved with photo evidence + materials) · meter reading entry with anomaly flags · materials store · duty profile |
+| **Officer / Admin** | SDOs, XENs, control room | Command dashboard (8-tile KPI strip, live event feed, charts, town heat map) · triage queue (bulk assign / reassign / escalate) · live dispatch · asset registry · Leaflet GIS map with layer toggles · billing runs & defaulters · quality lab (sample intake → auto-complaint on fail) · tanker fleet board · flood control room · staff & crews · analytics + CSV export · notice board composer |
 
-**Interaction completeness** is treated as a hard requirement: loading skeletons, real empty states,
-error states and success toasts on every screen; sortable, filterable, paginated tables with
-row-click detail drawers; inline form validation (CNIC auto-formats 5-7-1); role-guarded routes that
-redirect gracefully instead of 404ing.
+Interaction completeness is treated as a hard requirement: loading states, real empty states, error
+states and success toasts on every screen; filterable, paginated tables with row-click detail
+drawers; inline validation (CNIC auto-formats 5-7-1); role-guarded routes that redirect gracefully
+instead of 404ing.
 
 ## Technology
 
-Built with modern software engineering, per the proposal's stack:
+Per the proposal's engineering stack:
 
-- **Frontend** — React / Next.js (App Router), TypeScript strict, Tailwind CSS, interactive GIS maps
-- **Backend** — Node.js REST APIs · Python FastAPI services
-- **Data** — PostgreSQL · PostGIS · Redis
-- **AI & analytics** — LLMs, agentic AI workflows, predictive risk scoring, anomaly detection
-- **Integrations** — GIS datasets, weather information, laboratory records, municipal databases, optional IoT sensors
+- **Frontend** — Next.js 14 (App Router), TypeScript strict, Tailwind CSS, Leaflet + OpenStreetMap for GIS, lucide-react icons
+- **Backend** — Next.js server components + server actions (Node runtime), Prisma ORM
+- **Data** — SQLite via Prisma for the demonstration dataset (schema is Postgres/PostGIS-portable for production)
+- **Auth** — HMAC-signed httpOnly cookie sessions, hashed demo credentials, per-role route guards
 
-> **This repository today** carries the complete product as an interactive, self-contained demo
-> (`docs/`) — one HTML file with the entire design system, seeded dataset and all three portals —
-> deployed via GitHub Pages. It is the executable specification for the production Next.js +
-> PostgreSQL/PostGIS build; the route map, design tokens and seed model above are the blueprint.
+**Seeded dataset** — 124 citizens · 210 complaints across the eleven towns · 746 bills + 585 payments ·
+240 meter readings · 60 tube wells · 25 filtration plants · 36 pipeline segments · 48 valves ·
+48 lab tests (one failing E. coli sample that has already raised `WSD-2026-0187` and a boil-water
+advisory) · 15 tankers · 40 tanker requests · 16 work orders · notices, events and notifications.
 
 ## Design system
 
@@ -134,16 +134,25 @@ Status system — **Open** orange · **Assigned** blue · **In-Progress** sky ·
 
 ```text
 wasa/
-├── README.md                  ← you are here
-└── docs/                      ← GitHub Pages root
-    ├── index.html             ← the entire platform demo (self-contained)
-    ├── assets/
-    │   ├── hero.mp4           ← real stock footage (treatment works), local, no CDN at runtime
-    │   ├── hero_poster.jpg    ← poster fallback — never a black box
-    │   ├── favicon.svg        ← square WASA emblem
-    │   ├── wasa-logo-original.png  ← official emblem, extracted from the deck
-    │   └── *.jpg              ← real photography: plant, streets, tankers, crews
-    └── screenshots/           ← QA captures at 1280px and 390px
+├── prisma/
+│   ├── schema.prisma        ← 19 models: citizens, complaints, billing, assets, lab, fleet…
+│   ├── seed.mjs             ← deterministic seed (one run, same data everywhere)
+│   └── dev.db               ← seeded SQLite, committed so hosted builds boot with data
+├── public/
+│   ├── media/               ← hero.mp4 (real filmed footage) + poster fallback
+│   ├── img/                 ← real photography: plant, streets, tankers, crews
+│   └── brand/               ← official WASA emblem (extracted from the deck)
+├── src/
+│   ├── app/
+│   │   ├── page.tsx         ← public landing
+│   │   ├── (auth)/          ← sign-in · register · session actions
+│   │   └── (portal)/
+│   │       ├── citizen/     ← 7 routes
+│   │       ├── crew/        ← 5 routes
+│   │       └── admin/       ← 12 routes
+│   ├── components/          ← brand emblem, ui primitives, charts, portal shell
+│   └── lib/                 ← db, session, nav, domain constants, formatters
+└── .github/assets/          ← README screenshots
 ```
 
 ```mermaid
@@ -154,8 +163,8 @@ flowchart LR
         S --> F["Field crew portal"]
         S --> A["Officer command portal"]
     end
-    subgraph Core["One operating system"]
-        DB[("Complaints · Bills · Assets\nTests · Fleet · Work orders")]
+    subgraph Core["Next.js server · one operating system"]
+        DB[("Prisma + SQLite\nComplaints · Bills · Assets\nTests · Fleet · Work orders")]
         GIS["GIS network map"]
         AI["AI agents · risk scoring\nenergy & flood analytics"]
     end
@@ -167,7 +176,11 @@ flowchart LR
     AI -- "recommendations reviewed by engineers" --> A
 ```
 
-## The ask
+**Deploying on Vercel** — import the repository; the Next.js build is auto-detected. Reads serve from
+the committed SQLite file. Mutations write to the local filesystem, which is read-only on serverless —
+point `DATABASE_URL` at a hosted Postgres (schema is portable) for persistent writes in production.
+
+## The Ask
 
 | | |
 |---|---|
