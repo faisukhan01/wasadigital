@@ -1,0 +1,26 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" rx="18" fill="#FFFFFF"/>
+  <g transform="translate(0,0)">
+    <circle cx="50" cy="52" r="30" fill="none" stroke="#9EAAB6" stroke-width="7"/>
+    <g fill="#9EAAB6">
+      <rect x="47" y="12" width="7" height="12" rx="2.2"/>
+      <rect x="47" y="12" width="7" height="12" rx="2.2" transform="rotate(36 50 52)"/>
+      <rect x="47" y="12" width="7" height="12" rx="2.2" transform="rotate(72 50 52)"/>
+      <rect x="47" y="12" width="7" height="12" rx="2.2" transform="rotate(108 50 52)"/>
+      <rect x="47" y="12" width="7" height="12" rx="2.2" transform="rotate(144 50 52)"/>
+      <rect x="47" y="12" width="7" height="12" rx="2.2" transform="rotate(180 50 52)"/>
+      <rect x="47" y="12" width="7" height="12" rx="2.2" transform="rotate(216 50 52)"/>
+      <rect x="47" y="12" width="7" height="12" rx="2.2" transform="rotate(252 50 52)"/>
+      <rect x="47" y="12" width="7" height="12" rx="2.2" transform="rotate(288 50 52)"/>
+      <rect x="47" y="12" width="7" height="12" rx="2.2" transform="rotate(324 50 52)"/>
+    </g>
+    <circle cx="50" cy="52" r="22" fill="#0A3B82"/>
+    <g clip-path="url(#fc)" stroke="#FFFFFF" stroke-width="2.8" fill="none">
+      <clipPath id="fc"><circle cx="50" cy="52" r="22"/></clipPath>
+      <path d="M24 50 Q32 45 40 50 T56 50 T72 50"/>
+      <path d="M22 58 Q30 53 38 58 T54 58 T70 58 T86 58"/>
+      <path d="M26 66 Q34 61 42 66 T58 66 T74 66"/>
+    </g>
+    <path d="M50 10 C47.2 16.6 40 24.6 40 32 a10 10 0 0 0 20 0 C60 24.6 52.8 16.6 50 10 Z" fill="#0099C8" stroke="#FFFFFF" stroke-width="2.2"/>
+  </g>
+</svg>
