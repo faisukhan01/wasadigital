@@ -1,5 +1,10 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
 .DS_Store
 Thumbs.db
-*.log
-.DS_Store?
 ._*
+*.log
+.env*.local
