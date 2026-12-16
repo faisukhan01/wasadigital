@@ -1,0 +1,274 @@
+// WASA Digital — data model
+// Civic operating system: citizens & connections, complaint cell, billing, tanker fleet,
+// water quality lab, GIS asset registry, field crews and work orders.
+
+generator client {
+  provider = "prisma-client-js"
+  // native: local dev (RHEL-like sandbox) · rhel-openssl-3.0.x: Vercel serverless runtime
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Citizen {
+  id           String   @id // c-0001 …
+  name         String
+  cnic         String   @unique // 35202-1234567-1
+  mobile       String
+  locality     String
+  town         String
+  address      String
+  consumerNo   String   @unique
+  meterNo      String
+  plotSize     String
+  connType     String // Domestic · Commercial · Industrial
+  household    Int
+  joined       String
+  passwordHash String
+  passwordSalt String
+  createdAt    DateTime @default(now())
+  bills        Bill[]
+  payments     Payment[]
+  complaints   Complaint[]
+  readings     MeterReading[]
+  tankerReqs   TankerRequest[]
+}
+
+model Employee {
+  id           String   @id // EMP-1001 …
+  name         String
+  designation  String // SDO · XEN · Foreman · Line-man · Valve-man · Meter Reader · Lab Analyst · Dispatch Officer
+  town         String
+  mobile       String
+  zone         String
+  passwordHash String
+  passwordSalt String
+  createdAt    DateTime @default(now())
+}
+
+model Crew {
+  id        String  @id // CR-01 …
+  foremanId String
+  zone      String
+  van       String
+  members   String // JSON array of employee ids
+}
+
+model Complaint {
+  id          String    @id // WSD-2026-0xxx
+  category    String
+  severity    String // Low · Medium · High · Critical
+  status      String // Open · Assigned · In-Progress · Resolved · Closed
+  town        String
+  locality    String
+  address     String
+  desc        String
+  citizenId   String
+  citizen     Citizen   @relation(fields: [citizenId], references: [id])
+  citizenName String
+  consumerNo  String
+  createdAt   DateTime
+  slaDue      DateTime
+  assignedTo  String?
+  crew        String?
+  resolvedAt  DateTime?
+  breach      Boolean   @default(false)
+  notes       String?
+  photo       Boolean   @default(false)
+  autoRaised  Boolean   @default(false)
+  workOrder   WorkOrder?
+}
+
+model WorkOrder {
+  id          String    @id // WO-2xxx
+  complaintId String    @unique
+  complaint   Complaint @relation(fields: [complaintId], references: [id])
+  title       String
+  crew        String
+  assignee    String
+  priority    Int // 1 Critical · 2 High · 3 Medium · 4 Low
+  status      String // assigned · en-route · on-site · resolved
+  createdAt   DateTime
+  slaDue      DateTime
+  town        String
+  address     String
+  materials   String? // JSON array
+  remarks     String?
+  resolvedAt  DateTime?
+}
+
+model Bill {
+  id         String   @id
+  citizenId  String
+  citizen    Citizen  @relation(fields: [citizenId], references: [id])
+  consumerNo String
+  issued     DateTime
+  due        DateTime
+  amount     Int
+  arrears    Int      @default(0)
+  status     String // Paid · Pending · Overdue
+  reading    Int
+  units      Int
+  monthsAgo  Int
+  payments   Payment[]
+}
+
+model Payment {
+  id        String   @id
+  billId    String
+  bill      Bill     @relation(fields: [billId], references: [id])
+  citizenId String
+  citizen   Citizen  @relation(fields: [citizenId], references: [id])
+  amount    Int
+  method    String // JazzCash · EasyPaisa · Card · Challan
+  paidOn    DateTime
+  txn       String
+}
+
+model MeterReading {
+  id         String    @id
+  citizenId  String
+  citizen    Citizen   @relation(fields: [citizenId], references: [id])
+  consumerNo String
+  month      String
+  reading    Int
+  units      Int
+  enteredBy  String
+  enteredAt  DateTime
+  anomaly    String?
+}
+
+model Tanker {
+  id         String  @id
+  reg        String
+  capacity   String
+  driver     String
+  driverMob  String
+  status     String // Available · In Transit · Maintenance
+  dest       String?
+  tripsToday Int     @default(0)
+  fillPct    Int     @default(100)
+}
+
+model TankerRequest {
+  id          String   @id
+  citizenId   String
+  citizenName String
+  locality    String
+  town        String
+  capacity    String
+  date        DateTime
+  status      String // Requested · Approved · Assigned · In Transit · Delivered · Rejected
+  tankerReg   String?
+  requestedAt DateTime
+  citizen     Citizen  @relation(fields: [citizenId], references: [id])
+}
+
+model TubeWell {
+  id         String   @id
+  town       String
+  locality   String
+  status     String // Online · Maintenance · Fault · Offline
+  pumpHours  Int
+  flowRate   Float
+  lastMaint  DateTime
+  motorKw    Int
+  energy     Float // kWh per m³
+  supplyHrs  Float
+}
+
+model Plant {
+  id       String   @id
+  town     String
+  locality String
+  capacity String
+  status   String // Operational · Under cleaning
+  lastTest DateTime
+}
+
+model Pipeline {
+  id        String @id
+  from      String
+  to        String
+  town      String
+  material  String
+  dia       String
+  year      Int
+  condition String // Good · Fair · Poor
+  risk      Int
+  lengthKm  Float
+}
+
+model Valve {
+  id            String   @id
+  town          String
+  street        String
+  type          String
+  size          String
+  status        String // Operational · Seized
+  lastOperated  DateTime
+}
+
+model WaterTest {
+  id        String   @id
+  plantId   String
+  town      String
+  locality  String
+  sampledAt DateTime
+  analyst   String
+  result    String // Pass · Fail
+  param     String?
+  tds       Int
+  ph        Float
+  cl        Float
+  turb      Float
+  ecoli     Boolean  @default(false)
+}
+
+model MaterialRequest {
+  id        String   @id
+  item      String
+  qty       Int
+  needBy    DateTime
+  purpose   String
+  by        String
+  status    String   @default("Pending") // Pending · Approved · Issued
+  createdAt DateTime @default(now())
+}
+
+model Notice {
+  id       String   @id
+  title    String
+  body     String
+  severity String // info · warn · danger
+  when     DateTime
+}
+
+model Event {
+  id    String   @id @default(cuid())
+  icon  String
+  color String
+  t     String
+  sub   String
+  when  DateTime
+}
+
+model Notification {
+  id     String   @id @default(cuid())
+  role   String // citizen · crew · admin
+  t      String
+  when   DateTime
+  unread Boolean  @default(true)
+}
+
+model FloodPump {
+  id      String   @id
+  town    String
+  site    String
+  status  String // Ready · Deployed
+  fuel    Int
+  lastRun DateTime
+}
