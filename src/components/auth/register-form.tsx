@@ -29,7 +29,7 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="auth-card">
+    <div className="glass">
       <div className="emblem-wrap"><Emblem size={68} /></div>
       <h1>Create your citizen account</h1>
       <p className="sub">Register with the water connection you already hold.</p>

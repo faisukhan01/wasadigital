@@ -14,7 +14,7 @@ function CountUp({ target }: { target: number }) {
       if (!es[0].isIntersecting) return;
       io.disconnect();
       const t0 = performance.now();
-      const dur = 900;
+      const dur = 1100;
       const tick = (t: number) => {
         const p = Math.min(1, (t - t0) / dur);
         setV(Math.round(target * (1 - Math.pow(1 - p, 3))));
@@ -40,11 +40,11 @@ export function Hero({ stats }: { stats: [number, number, number, number] }) {
     return () => v.removeEventListener("error", onErr);
   }, []);
   return (
-    <section className="hero" id="top">
+    <section className="hero grain" id="top">
       <div className="hero-video">
         {fallback ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="poster" src="/media/hero_poster.jpg" alt="WASA crew digging a street to repair a water distribution line" />
+          <img className="poster" src="/media/hero_poster.jpg" alt="Aerial view of a river running through the city — the water WASA manages" />
         ) : (
           <video ref={videoRef} autoPlay muted loop playsInline preload="metadata" poster="/media/hero_poster.jpg">
             <source src="/media/hero.mp4" type="video/mp4" />
@@ -52,22 +52,25 @@ export function Hero({ stats }: { stats: [number, number, number, number] }) {
         )}
       </div>
       <div className="container hero-inner">
-        <div className="hero-overline">Water &amp; Sanitation Agency · Government of Punjab</div>
-        <h1 id="heroTitle">Every pipe, every complaint, every bill — one system.</h1>
-        <p className="hero-sub" id="heroSub">
-          WASA Digital runs the complaint cell, billing, tanker dispatch and the city&apos;s water
-          network on one operating system — every connection, tube well and filtration plant of
-          Lahore recorded, tracked and resolved on time.
-        </p>
+        <div className="hero-kicker">Water &amp; Sanitation Agency — Government of Punjab</div>
+        <h1 id="heroTitle">The river, the city, and <em>every pipe between.</em></h1>
+        <div className="hero-sub-row">
+          <p className="hero-sub">
+            WASA Digital puts the complaint cell, billing, tanker dispatch and the entire water
+            network of Lahore on one operating system — every connection, tube well and filtration
+            plant recorded, tracked and resolved on time.
+          </p>
+          <div className="hero-urdu" id="heroUrdu" lang="ur" dir="rtl">لاہور کا پانی — اب ایک مربوط نظام</div>
+        </div>
         <div className="hero-ctas">
-          <Link className="btn btn-aqua btn-lg" href="/signin"><Icon name="flag" /> <span id="heroCta1">Register a Complaint</span></Link>
+          <Link className="btn btn-mint btn-lg" href="/signin"><Icon name="flag" /> Register a Complaint</Link>
           <Link className="btn btn-on-dark btn-lg" href="/signin"><Icon name="receipt" /> Pay Your Bill</Link>
-          <a className="btn btn-outline-dark btn-lg" href="#portals"><Icon name="layout-dashboard" /> Explore the Portals</a>
+          <a className="btn btn-outline-dark btn-lg" href="#portals">Explore the Portals <Icon name="arrow-down" /></a>
         </div>
         <div className="hero-meta">
-          <span><Icon name="shield-check" /> Government of Punjab initiative</span>
-          <span><Icon name="radio" /> 24/7 complaint cell</span>
-          <span><Icon name="phone-call" /> Helpline 13551</span>
+          <span><Icon name="shield-check" /> GOVT OF PUNJAB INITIATIVE</span>
+          <span><Icon name="radio" /> 24/7 COMPLAINT CELL</span>
+          <span><Icon name="phone-call" /> HELPLINE 13551</span>
         </div>
       </div>
       <div className="stat-strip">
@@ -100,11 +103,36 @@ export function Reveal({ children, className = "" }: { children: React.ReactNode
         el.classList.add("in");
         io.disconnect();
       }
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
   return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
+}
+
+export function Ticker({ items }: { items: { kind: string; label: string; when: string; tone: "good" | "warn" | "info" }[] }) {
+  const colors = { good: "#7FD6C2", warn: "#D98E32", info: "#8FC7BE" } as const;
+  const row = (
+    <>
+      {items.map((it, i) => (
+        <span className="ticker-item" key={i}>
+          <span className="t-dot" style={{ background: colors[it.tone] }} />
+          <b>{it.label}</b>
+          <span>{it.kind}</span>
+          <span className="t-time">{it.when}</span>
+        </span>
+      ))}
+    </>
+  );
+  return (
+    <div className="ticker" aria-label="Live operations feed">
+      <span className="ticker-label"><span className="live-dot" /> Live · Control Room</span>
+      <div className="ticker-track">
+        {row}
+        {row}
+      </div>
+    </div>
+  );
 }
 
 const FAQS = [

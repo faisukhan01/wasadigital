@@ -16,7 +16,7 @@ export function SignInForm() {
   const identLabel = seg === "citizen" ? "CNIC or Consumer No." : "Employee ID";
 
   return (
-    <div className="auth-card">
+    <div className="glass">
       <div className="emblem-wrap"><Emblem size={68} /></div>
       <h1>Sign in to WASA Digital</h1>
       <p className="sub">One account for the agency&apos;s services in Lahore.</p>
@@ -74,7 +74,7 @@ export function SignInForm() {
               <button
                 className="copy" type="button"
                 onClick={(e) => {
-                  const card = e.currentTarget.closest(".auth-card");
+                  const card = e.currentTarget.closest(".glass");
                   const ident = card?.querySelector<HTMLInputElement>("#ident");
                   const pw = card?.querySelector<HTMLInputElement>("#pw");
                   if (ident) ident.value = u;

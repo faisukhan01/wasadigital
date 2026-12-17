@@ -5,12 +5,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: { DEFAULT: "#0A2F4E", 2: "#0E3D63" },
+        ink: { DEFAULT: "#101820", 2: "#1B2630" },
+        paper: { DEFAULT: "#F7F4EE", 2: "#FFFFFF" },
+        teal: { DEFAULT: "#0B7E70", 2: "#086358", soft: "#E3F0EC", mint: "#7FD6C2" },
+        amber: { DEFAULT: "#D98E32", soft: "#F9EFDD" },
         wasa: {
-          aqua: "#00A8DC", "aqua-2": "#0092C4", blue: "#0092C4", "blue-2": "#0079A6", sky: "#33B5E5",
-          green: "#0FA36B", "green-2": "#0C8A58",
-          orange: "#F08A3C", ink: "#13222F", muted: "#5D6C7B",
-          bg: "#F4F7F9", line: "#E3EAEF",
+          blue: "#0B7E70", "blue-2": "#086358", sky: "#3FB8AC",
+          green: "#2E8B62", "green-2": "#24714F",
+          orange: "#D98E32", ink: "#101820", muted: "#5B6770",
+          bg: "#F7F4EE", line: "#E5E0D6",
         },
       },
       fontFamily: {
