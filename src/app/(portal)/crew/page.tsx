@@ -7,6 +7,7 @@ import { Kpi } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { SlaChip } from "@/components/ui/chips";
 import { LinkButton } from "@/components/ui/button";
+import { T } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -27,21 +28,21 @@ export default async function CrewHome() {
   return (
     <>
       <PageHead
-        title="Today's Route"
+        title={<T k="cr.title" />}
         ctx={`Crew ${crewRow?.id ?? "CR-01"} · van ${crewRow?.van ?? "LEB-3382"} · ${open.length} open work orders · duty 08:00–16:00`}
         actions={<LinkButton href="/crew" variant="ghost" icon="navigation">Optimise route</LinkButton>}
       />
 
       <div className="kpi-strip" style={{ gridTemplateColumns: "repeat(4,1fr)" }}>
-        <Kpi label="Open work orders" value={open.length} delta={`${open.filter((j) => j.priority <= 2).length} Critical/High`} direction="down" accent="var(--orange)" />
-        <Kpi label="Resolved today" value={resolvedToday.length} delta={resolvedToday.length ? "avg 2h 40m" : "shift starting"} direction="up" accent="var(--green)" />
-        <Kpi label="Next SLA expiry" value={<span style={{ fontSize: 18 }}>{nextSla ? rel(nextSla.slaDue) : "—"}</span>} delta={nextSla?.id ?? "—"} direction="flat" accent="var(--blue)" />
-        <Kpi label="Materials issued" value={4} delta={'PVC 2" ×4'} direction="flat" accent="var(--sky)" />
+        <Kpi label={<T k="cr.kpi.open" />} value={open.length} delta={`${open.filter((j) => j.priority <= 2).length} Critical/High`} direction="down" accent="var(--orange)" />
+        <Kpi label={<T k="cr.kpi.resolved" />} value={resolvedToday.length} delta={resolvedToday.length ? "avg 2h 40m" : "shift starting"} direction="up" accent="var(--green)" />
+        <Kpi label={<T k="cr.kpi.nextSla" />} value={<span style={{ fontSize: 18 }}>{nextSla ? rel(nextSla.slaDue) : "—"}</span>} delta={nextSla?.id ?? "—"} direction="flat" accent="var(--blue)" />
+        <Kpi label={<T k="cr.kpi.materials" />} value={4} delta={'PVC 2" ×4'} direction="flat" accent="var(--sky)" />
       </div>
 
       <div className="grid g-23">
         <Card>
-          <CardHead title="Work orders — by priority" right={<span className="chip chip-neutral num">{jobs.length} today</span>} />
+          <CardHead title={<T k="cr.route" />} right={<span className="chip chip-neutral num">{jobs.length} today</span>} />
           <div>
             {jobs.map((j) => {
               const cls = j.status === "resolved" ? "chip-resolved" : j.status === "on-site" ? "chip-progress" : j.status === "en-route" ? "chip-assigned" : "chip-open";

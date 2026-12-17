@@ -1,5 +1,6 @@
 /** WASA emblem — faithful SVG recreation of the official agency logo.
- *  Static by design: a municipal emblem shouldn't spin. Server-safe. */
+ *  The gear ring orbits continuously (see .wasa-gear-ring in globals.css);
+ *  paused automatically under prefers-reduced-motion. Server-safe. */
 export function Emblem({ size = 28 }: { size?: number; spin?: boolean }) {
   const uid = `wg${size}`;
   return (
@@ -19,11 +20,13 @@ export function Emblem({ size = 28 }: { size?: number; spin?: boolean }) {
           <circle cx="50" cy="50" r="26" />
         </clipPath>
       </defs>
-      <circle cx="50" cy="50" r="36" fill="none" stroke="#9EAAB6" strokeWidth="8" />
-      <g fill="#9EAAB6">
-        {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((a) => (
-          <rect key={a} x="46" y="4" width="8" height="14" rx="2.5" transform={`rotate(${a} 50 50)`} />
-        ))}
+      <g className="wasa-gear-ring">
+        <circle cx="50" cy="50" r="36" fill="none" stroke="#9EAAB6" strokeWidth="8" />
+        <g fill="#9EAAB6">
+          {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((a) => (
+            <rect key={a} x="46" y="4" width="8" height="14" rx="2.5" transform={`rotate(${a} 50 50)`} />
+          ))}
+        </g>
       </g>
       <circle cx="50" cy="50" r="26" fill="#0A3B82" />
       <g clipPath={`url(#${uid}-clip)`} stroke="#FFFFFF" strokeWidth="3.2" fill="none">
@@ -60,11 +63,13 @@ export function EmblemMark({ size = 28 }: { size?: number; spin?: boolean }) {
           <stop offset="0" stopColor="#00A8DC" /><stop offset="1" stopColor="#0086B8" />
         </linearGradient>
       </defs>
-      <circle cx="50" cy="52" r="30" fill="none" stroke="#9EAAB6" strokeWidth="7" />
-      <g fill="#9EAAB6">
-        {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((a) => (
-          <rect key={a} x="47" y="12" width="7" height="12" rx="2.2" transform={`rotate(${a} 50 52)`} />
-        ))}
+      <g className="wasa-gear-ring">
+        <circle cx="50" cy="52" r="30" fill="none" stroke="#9EAAB6" strokeWidth="7" />
+        <g fill="#9EAAB6">
+          {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((a) => (
+            <rect key={a} x="47" y="12" width="7" height="12" rx="2.2" transform={`rotate(${a} 50 52)`} />
+          ))}
+        </g>
       </g>
       <circle cx="50" cy="52" r="22" fill="#0A3B82" />
       <g clipPath={`url(#${uid}-clip)`} stroke="#FFFFFF" strokeWidth="2.8" fill="none">

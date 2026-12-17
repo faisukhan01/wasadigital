@@ -41,7 +41,7 @@ export function Empty({ icon, title, body, children }: { icon: string; title: st
 }
 
 export function Kpi({ label, value, delta, direction, accent }: {
-  label: string; value: React.ReactNode; delta?: React.ReactNode; direction?: "up" | "down" | "flat"; accent?: string;
+  label: React.ReactNode; value: React.ReactNode; delta?: React.ReactNode; direction?: "up" | "down" | "flat"; accent?: string;
 }) {
   return (
     <div className="kpi" style={{ "--kc": accent } as React.CSSProperties}>

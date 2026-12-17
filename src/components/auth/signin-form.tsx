@@ -17,7 +17,7 @@ export function SignInForm() {
 
   return (
     <div className="glass">
-      <div className="emblem-wrap"><Emblem size={68} /></div>
+      <div className="emblem-wrap"><Emblem size={76} /></div>
       <h1>Sign in to WASA Digital</h1>
       <p className="sub">One account for the agency&apos;s services in Lahore.</p>
 
@@ -57,34 +57,6 @@ export function SignInForm() {
           {pending ? "Verifying…" : "Sign In"}
         </button>
       </form>
-
-      <div className="demo-box">
-        <button type="button" onClick={(e) => (e.currentTarget.parentElement as HTMLElement).classList.toggle("open")}>
-          <span>Demo access — investor walkthrough accounts</span>
-          <Icon name="chevron-down" />
-        </button>
-        <div className="demo-list">
-          {[
-            ["Citizen — Muhammad Imran", "35202-1010101-1", "lahore2026"],
-            ["Field Crew — Rashid Mehmood", "EMP-1042", "crew2026"],
-            ["Officer — SDO Gulberg", "EMP-1001", "wasa2026"],
-          ].map(([who, u, p]) => (
-            <div className="demo-row" key={u}>
-              <div className="who">{who}<small>{u} · {p}</small></div>
-              <button
-                className="copy" type="button"
-                onClick={(e) => {
-                  const card = e.currentTarget.closest(".glass");
-                  const ident = card?.querySelector<HTMLInputElement>("#ident");
-                  const pw = card?.querySelector<HTMLInputElement>("#pw");
-                  if (ident) ident.value = u;
-                  if (pw) pw.value = p;
-                }}
-              >Use</button>
-            </div>
-          ))}
-        </div>
-      </div>
 
       <p className="auth-switch">
         New household in Lahore? <Link href="/register">Create your citizen account →</Link>

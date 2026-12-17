@@ -28,91 +28,41 @@ export function CountUp({ target }: { target: number }) {
   return <span ref={ref}>{v.toLocaleString()}</span>;
 }
 
-export type FeedItem = { label: string; kind: string; when: string; tone: "good" | "warn" | "info" };
-const TONE = { good: "#159947", warn: "#F59E0B", info: "#0A6CFF" } as const;
-
-export function Hero({ stats, towns, feed }: {
-  stats: { value: number; label: string; delta: string; dir: "up" | "down" | "flat"; icon: string }[];
-  towns: { name: string; count: number; max: number }[];
-  feed: FeedItem[];
-}) {
+/** Cinematic water-video hero — headline left, CTAs under it. */
+export function VideoHero() {
   return (
-    <section className="hero" id="top">
-      <div className="blob blob-1" />
-      <div className="blob blob-2" />
-      <div className="blob blob-3" />
-      <div className="dotgrid" />
+    <section className="vhero" id="top">
+      <video className="vh-video" autoPlay muted loop playsInline preload="metadata" poster="/media/hero_water_poster.jpg" aria-hidden="true">
+        <source src="/media/hero_water.mp4" type="video/mp4" />
+      </video>
+      <div className="vh-overlay" />
       <div className="container">
-        <div className="hero-center">
-          <span className="hero-pill"><span className="p-dot" /> Government of Punjab · Smart Water Mission</span>
-          <h1>Lahore&apos;s water, finally <span className="grad-text" id="heroGrad">on one screen.</span></h1>
-          <p className="hero-sub">
-            WASA Digital runs the complaint cell, billing, tanker dispatch, water quality and the
-            GIS network of all eleven towns — live, tracked, and resolved on time.
+        <div className="vh-content">
+          <span className="vh-kicker"><span className="p-dot" /> Government of Punjab · WASA Lahore</span>
+          <h1>Smart Water.<br /><span className="grad-text">Smarter Cities.</span></h1>
+          <p className="vh-sub">
+            WASA Digital is the operating system for Lahore&apos;s water — the complaint cell,
+            billing, tanker dispatch, water quality and the underground network of all eleven
+            towns, live and tracked on one platform.
           </p>
-          <div className="hero-ctas">
+          <div className="vh-ctas">
             <Link className="btn btn-primary btn-lg" href="/register"><Icon name="flag" /> Register a Complaint</Link>
-            <Link className="btn btn-ghost btn-lg" href="/signin"><Icon name="receipt" /> Pay Your Bill</Link>
+            <Link className="btn btn-outline-dark btn-lg" href="/signin"><Icon name="log-in" /> Sign in to Portal</Link>
           </div>
-          <div className="hero-trust">
-            <span><Icon name="shield-check" /> Govt of Punjab initiative</span>
-            <span><Icon name="radio" /> 24/7 complaint cell</span>
+          <div className="vh-trust">
             <span><Icon name="phone-call" /> Helpline 13551</span>
-          </div>
-        </div>
-
-        <div className="mock">
-          <div className="sat sat-1"><Icon name="timer" /> SLA <b>26h</b> avg resolution</div>
-          <div className="sat sat-2"><Icon name="flask-conical" /> Water quality <b>94%</b> pass</div>
-          <div className="sat sat-3"><Icon name="droplets" /> <b>{stats[3]?.value ?? 41}</b> tube wells online</div>
-          <div className="mock-card">
-            <div className="mock-bar">
-              <span className="m-dot r" /><span className="m-dot y" /><span className="m-dot g" />
-              <span className="m-title">wasa.lahore / command-dashboard</span>
-              <span className="m-live"><i /> LIVE</span>
-            </div>
-            <div className="mock-body">
-              <div className="mock-kpis">
-                {stats.map((s) => (
-                  <div className="mk" key={s.label}>
-                    <div className="l">{s.label}</div>
-                    <div className="v num">{s.value.toLocaleString()}</div>
-                    <div className={`d ${s.dir}`}><Icon name={s.dir === "up" ? "trending-up" : s.dir === "down" ? "trending-down" : "minus"} /> {s.delta}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="mock-grid">
-                <div className="mock-pane">
-                  <div className="mp-head"><b>Complaints by town</b><span>LAST 90 DAYS</span></div>
-                  {towns.map((t) => (
-                    <div className="bar-row" key={t.name}>
-                      <span className="bl">{t.name}</span>
-                      <span className="btrack"><span className="bfill" style={{ width: `${Math.max(6, Math.round((t.count / t.max) * 100))}%` }} /></span>
-                      <span className="bv num">{t.count}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mock-pane">
-                  <div className="mp-head"><b>Live control room</b><span>REAL EVENTS</span></div>
-                  {feed.slice(0, 6).map((f, i) => (
-                    <div className="feed-row" key={i}>
-                      <span className="fdot" style={{ background: TONE[f.tone] }} />
-                      <span className="ft"><b>{f.label}</b> {f.kind}</span>
-                      <span className="fwhen num">{f.when}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <span><Icon name="radio" /> 24/7 complaint cell</span>
+            <span><Icon name="map-pin" /> 11 towns covered</span>
           </div>
         </div>
       </div>
+      <span className="vh-scrolldown" aria-hidden="true"><Icon name="chevrons-down" /></span>
     </section>
   );
 }
 
 /** Scroll-reveal wrapper — sections ease in once, then stop observing. */
-export function Reveal({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+export function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -126,30 +76,5 @@ export function Reveal({ children, className = "", style }: { children: React.Re
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref} className={`reveal ${className}`} style={style}>{children}</div>;
-}
-
-const FAQS = [
-  ["How is my bill calculated?", "Bills are generated monthly per town from your meter reading and priced by plot size under the agency tariff — roughly Rs 150 for a 3-marla connection up to Rs 1,400 for 2 kanal, plus any arrears carried forward. The full tariff breakdown appears on every bill in the portal, and the billed units stay visible beside the reading your meter reader recorded."],
-  ["How do I apply for a new connection?", "Submit the online form with your CNIC and plot documents. The zonal SDO verifies the site, the tap and meter are installed, and your consumer number is issued in the portal — the same record the billing run and complaint cell will use afterwards."],
-  ["How quickly are complaints resolved?", "Every category carries a service-level target: no-water and contamination complaints are the most urgent, sewerage overflow follows, meter issues last. The SLA countdown is visible on your complaint; if it breaches, the control room escalates it to the SDO automatically. You see the crew's assignment notes and the resolution photo before the complaint is closed."],
-  ["When will a booked tanker reach me?", "Tanker requests for localities with low supply hours are approved by the control room, assigned a driver and a registration, and dispatched within the operating day in most cases. The tracking pipeline — Requested → Approved → Assigned → In Transit → Delivered — updates as the vehicle moves."],
-  ["How is water quality tested?", "Samples are taken at filtration plants and hydrants across the eleven towns and tested in the agency laboratory for TDS, residual chlorine, pH, turbidity and E. coli against Pakistan standards. Results are published per locality; a failing sample automatically raises a complaint and an alert to citizens in that area."],
-  ["Which payment channels can I use?", "JazzCash, EasyPaisa, debit or credit card, and bank challan at any branch. Payments in this demonstration build are simulated for evaluation purposes; the receipt view and challan format match the agency's printed stationery."],
-];
-
-export function FaqList() {
-  const [open, setOpen] = useState<number | null>(null);
-  return (
-    <div className="faq-list">
-      {FAQS.map(([q, a], i) => (
-        <div className={`faq-item ${open === i ? "open" : ""}`} key={i}>
-          <button type="button" onClick={() => setOpen(open === i ? null : i)}>
-            {q}<Icon name="plus" className="fx" />
-          </button>
-          <div className="faq-body">{a}</div>
-        </div>
-      ))}
-    </div>
-  );
+  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
 }

@@ -6,6 +6,7 @@ import { PageHead, Card, CardHead, Kpi } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { StackedTowns, Trend, Donut, heatClass, type TownRow } from "@/components/charts";
 import { LinkButton } from "@/components/ui/button";
+import { T } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -60,39 +61,39 @@ export default async function AdminDashboard() {
   return (
     <>
       <PageHead
-        title="Command Dashboard"
-        ctx="City-wide operational picture, live — SDO Gulberg session. All figures from today's runs."
+        title={<T k="ad.title" />}
+        ctx={<T k="ad.ctx" />}
         actions={
           <>
-            <LinkButton href="/admin/reports" variant="ghost" icon="send">Daily digest</LinkButton>
-            <LinkButton href="/admin/complaints" icon="inbox">Triage queue ({open})</LinkButton>
+            <LinkButton href="/admin/reports" variant="ghost" icon="send"><T k="ad.digest" /></LinkButton>
+            <LinkButton href="/admin/complaints" icon="inbox"><T k="nav.admin.triage" /> ({open})</LinkButton>
           </>
         }
       />
 
       <div className="kpi-strip">
-        <Kpi label="Open complaints" value={open} delta={<span className="inline-flex items-center gap-1"><Icon name="alert-triangle" className="!w-3 !h-3" /> {breach} SLA breach</span>} direction="down" accent="var(--orange)" />
-        <Kpi label="Critical / High" value={criticalOpen} delta={`of ${open} open`} direction="flat" accent="var(--danger)" />
-        <Kpi label="Avg resolution" value={`${avgH}h`} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-down" className="!w-3 !h-3" /> −6h vs last month</span>} direction="up" accent="var(--green)" />
-        <Kpi label="Supply hours" value={<>8.4<span style={{ fontSize: 13 }}>h/day</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-up" className="!w-3 !h-3" /> +0.6h this week</span>} direction="up" accent="var(--sky)" />
-        <Kpi label="Tube wells online" value={<> {online}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{wells.length}</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="plug" className="!w-3 !h-3" /> {offline} offline/fault</span>} direction="down" accent="var(--blue)" />
-        <Kpi label="Tankers in field" value={<>{inField}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{tankers.length}</span></>} delta={`${tripsToday} trips today`} direction="flat" accent="var(--warn)" />
-        <Kpi label="Collection rate" value={`${collection}%`} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-up" className="!w-3 !h-3" /> +2.1% MoM</span>} direction="up" accent="var(--green)" />
-        <Kpi label="Water tests passing" value={<>{testsPassing}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{tests.length}</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="flask-conical" className="!w-3 !h-3" /> 1 E. coli fail</span>} direction="down" accent="var(--navy)" />
+        <Kpi label={<T k="ad.kpi.open" />} value={open} delta={<span className="inline-flex items-center gap-1"><Icon name="alert-triangle" className="!w-3 !h-3" /> {breach} SLA breach</span>} direction="down" accent="var(--orange)" />
+        <Kpi label={<T k="ad.kpi.critical" />} value={criticalOpen} delta={`of ${open} open`} direction="flat" accent="var(--danger)" />
+        <Kpi label={<T k="ad.kpi.avg" />} value={`${avgH}h`} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-down" className="!w-3 !h-3" /> −6h vs last month</span>} direction="up" accent="var(--green)" />
+        <Kpi label={<T k="ad.kpi.supply" />} value={<>8.4<span style={{ fontSize: 13 }}>h/day</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-up" className="!w-3 !h-3" /> +0.6h this week</span>} direction="up" accent="var(--sky)" />
+        <Kpi label={<T k="ad.kpi.wells" />} value={<> {online}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{wells.length}</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="plug" className="!w-3 !h-3" /> {offline} offline/fault</span>} direction="down" accent="var(--blue)" />
+        <Kpi label={<T k="ad.kpi.tankers" />} value={<>{inField}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{tankers.length}</span></>} delta={`${tripsToday} trips today`} direction="flat" accent="var(--warn)" />
+        <Kpi label={<T k="ad.kpi.collection" />} value={`${collection}%`} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-up" className="!w-3 !h-3" /> +2.1% MoM</span>} direction="up" accent="var(--green)" />
+        <Kpi label={<T k="ad.kpi.tests" />} value={<>{testsPassing}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{tests.length}</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="flask-conical" className="!w-3 !h-3" /> 1 E. coli fail</span>} direction="down" accent="var(--navy)" />
       </div>
 
       <div className="grid g-23" style={{ marginBottom: 18 }}>
         <Card>
           <CardHead
-            title="Complaints by town — last 90 days"
-            sub="stacked by status · click-through to triage"
+            title={<T k="ad.chart" />}
+            sub={<T k="ad.chartSub" />}
             right={<Link className="btn btn-ghost btn-sm" href="/admin/complaints">Open queue <Icon name="arrow-right" /></Link>}
           />
           <div className="card-body"><StackedTowns rows={townRowsSorted} /></div>
         </Card>
         <div>
           <Card>
-            <CardHead title="Live event feed" sub="control room · auto-refreshed" right={<span className="chip chip-resolved"><span className="dot" />live</span>} />
+            <CardHead title={<T k="ad.feed" />} sub={<T k="ad.feedSub" />} right={<span className="chip chip-resolved"><span className="dot" />live</span>} />
             <div className="card-body" style={{ paddingTop: 6, maxHeight: 300, overflow: "auto" }}>
               <ul className="event-feed">
                 {events.map((e) => (
@@ -106,7 +107,7 @@ export default async function AdminDashboard() {
             </div>
           </Card>
           <Card className="!mt-[18px]">
-            <CardHead title="Complaint heat — by town" />
+            <CardHead title={<T k="ad.heat" />} />
             <div className="card-body">
               <div className="heat-grid">
                 {perTownOpen.map((p) => {
