@@ -95,8 +95,7 @@ function ShellInner({
             </button>
             <div className={`user-menu ${menuOpen ? "open" : ""}`} ref={menuRef}>
               <button className="user-chip" onClick={() => setMenuOpen(!menuOpen)} aria-haspopup="menu" aria-expanded={menuOpen} type="button">
-                <span className="avatar sm">{initials}</span>
-                <span><span className="nm" style={{ display: "block" }}>{name}</span><span className="rl" style={{ display: "block" }}>{sub}</span></span>
+                <span className="nm">{name}</span>
                 <Icon name="chevron-down" className="u-caret" />
               </button>
               <div className="umenu" role="menu">

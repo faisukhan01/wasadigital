@@ -34,10 +34,10 @@ export default async function CrewHome() {
       />
 
       <div className="kpi-strip" style={{ gridTemplateColumns: "repeat(4,1fr)" }}>
-        <Kpi label={<T k="cr.kpi.open" />} value={open.length} delta={`${open.filter((j) => j.priority <= 2).length} Critical/High`} direction="down" accent="var(--orange)" />
-        <Kpi label={<T k="cr.kpi.resolved" />} value={resolvedToday.length} delta={resolvedToday.length ? "avg 2h 40m" : "shift starting"} direction="up" accent="var(--green)" />
-        <Kpi label={<T k="cr.kpi.nextSla" />} value={<span style={{ fontSize: 18 }}>{nextSla ? rel(nextSla.slaDue) : "—"}</span>} delta={nextSla?.id ?? "—"} direction="flat" accent="var(--blue)" />
-        <Kpi label={<T k="cr.kpi.materials" />} value={4} delta={'PVC 2" ×4'} direction="flat" accent="var(--sky)" />
+        <Kpi label={<T k="cr.kpi.open" />} icon="wrench" value={open.length} delta={`${open.filter((j) => j.priority <= 2).length} Critical/High`} direction="down" accent="var(--orange)" />
+        <Kpi label={<T k="cr.kpi.resolved" />} icon="check-circle-2" value={resolvedToday.length} delta={resolvedToday.length ? "avg 2h 40m" : "shift starting"} direction="up" accent="var(--green)" />
+        <Kpi label={<T k="cr.kpi.nextSla" />} icon="timer" value={<span style={{ fontSize: 18 }}>{nextSla ? rel(nextSla.slaDue) : "—"}</span>} delta={nextSla?.id ?? "—"} direction="flat" accent="var(--blue)" />
+        <Kpi label={<T k="cr.kpi.materials" />} icon="package" value={4} delta={'PVC 2" ×4'} direction="flat" accent="var(--sky)" />
       </div>
 
       <div className="grid g-23">

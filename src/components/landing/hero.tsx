@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { T } from "@/lib/i18n";
 
 export function CountUp({ target }: { target: number }) {
   const [v, setV] = useState(0);
@@ -28,31 +29,28 @@ export function CountUp({ target }: { target: number }) {
   return <span ref={ref}>{v.toLocaleString()}</span>;
 }
 
-/** Cinematic water-video hero — headline left, CTAs under it. */
+/** Cinematic field-operations hero — WASA crew at work under a navy
+ *  overlay, headline left, CTAs under it. */
 export function VideoHero() {
   return (
     <section className="vhero" id="top">
-      <video className="vh-video" autoPlay muted loop playsInline preload="metadata" poster="/media/hero_water_poster.jpg" aria-hidden="true">
-        <source src="/media/hero_water.mp4" type="video/mp4" />
+      <video className="vh-video" autoPlay muted loop playsInline preload="metadata" poster="/media/hero_field_poster.jpg" aria-hidden="true">
+        <source src="/media/hero_field.mp4" type="video/mp4" />
       </video>
       <div className="vh-overlay" />
       <div className="container">
         <div className="vh-content">
-          <span className="vh-kicker"><span className="p-dot" /> Government of Punjab · WASA Lahore</span>
-          <h1>Smart Water.<br /><span className="grad-text">Smarter Cities.</span></h1>
-          <p className="vh-sub">
-            WASA Digital is the operating system for Lahore&apos;s water — the complaint cell,
-            billing, tanker dispatch, water quality and the underground network of all eleven
-            towns, live and tracked on one platform.
-          </p>
+          <span className="vh-kicker"><span className="p-dot" /> <T k="ln.kicker" /></span>
+          <h1><T k="ln.h1a" /><br /><span className="grad-text"><T k="ln.h1b" /></span></h1>
+          <p className="vh-sub"><T k="ln.sub" /></p>
           <div className="vh-ctas">
-            <Link className="btn btn-primary btn-lg" href="/register"><Icon name="flag" /> Register a Complaint</Link>
-            <Link className="btn btn-outline-dark btn-lg" href="/signin"><Icon name="log-in" /> Sign in to Portal</Link>
+            <Link className="btn btn-primary btn-lg" href="/register"><Icon name="flag" /> <T k="ln.cta1" /></Link>
+            <Link className="btn btn-outline-dark btn-lg" href="/signin"><Icon name="log-in" /> <T k="ln.cta2" /></Link>
           </div>
           <div className="vh-trust">
-            <span><Icon name="phone-call" /> Helpline 13551</span>
-            <span><Icon name="radio" /> 24/7 complaint cell</span>
-            <span><Icon name="map-pin" /> 11 towns covered</span>
+            <span><Icon name="phone-call" /> <T k="ln.t1" /></span>
+            <span><Icon name="radio" /> <T k="ln.t2" /></span>
+            <span><Icon name="map-pin" /> <T k="ln.t3" /></span>
           </div>
         </div>
       </div>

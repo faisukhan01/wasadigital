@@ -38,8 +38,8 @@ export default async function RegisterPage() {
             <div><Icon name="bell" /> Notices for your area — supply hours, shutdowns, advisories</div>
           </div>
           <p className="demo-note">
-            Already registered? Use the <Link href="/signin" style={{ color: "#fff", fontWeight: 600 }}>sign-in page</Link> —
-            demo walkthrough accounts are listed there. Helpline <b style={{ color: "#fff" }}>13551</b>.
+            Already registered? Use the <Link href="/signin" style={{ color: "var(--brand)", fontWeight: 600 }}>sign-in page</Link> —
+            demo walkthrough accounts are listed there. Helpline <b>13551</b>.
           </p>
         </div>
       </aside>

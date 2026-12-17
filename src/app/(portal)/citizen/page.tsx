@@ -42,10 +42,10 @@ export default async function CitizenHome() {
       />
 
       <div className="kpi-strip" style={{ gridTemplateColumns: "repeat(4,1fr)" }}>
-        <Kpi label={<T k="ci.kpi.open" />} value={active.length} delta={active.some((c) => c.status === "In-Progress") ? "crew on site" : active.length ? "in the queue" : "all clear"} direction={active.length ? "flat" : "up"} accent="var(--brand)" />
-        <Kpi label={<T k="ci.kpi.bills" />} value={outstanding.length} delta={dueBill ? `${fmtRs(dueBill.amount)} due ${fmtDate(dueBill.due)}` : "account clear"} direction={outstanding.length ? "down" : "up"} accent={outstanding.length ? "var(--orange)" : "var(--green)"} />
-        <Kpi label={<T k="ci.kpi.tanker" />} value={activeTanker ? 1 : 0} delta={activeTanker ? activeTanker.status.toLowerCase() : "no active booking"} direction="flat" accent="var(--sky)" />
-        <Kpi label={<T k="ci.kpi.sla" />} value={`${myComplaints.length ? Math.round(((myComplaints.length - active.length) / myComplaints.length) * 100) : 100}%`} delta={`${myComplaints.length - active.length}/${myComplaints.length} closed in SLA`} direction="up" accent="var(--green)" />
+        <Kpi label={<T k="ci.kpi.open" />} icon="inbox" value={active.length} delta={active.some((c) => c.status === "In-Progress") ? "crew on site" : active.length ? "in the queue" : "all clear"} direction={active.length ? "flat" : "up"} accent="var(--brand)" />
+        <Kpi label={<T k="ci.kpi.bills" />} icon="receipt" value={outstanding.length} delta={dueBill ? `${fmtRs(dueBill.amount)} due ${fmtDate(dueBill.due)}` : "account clear"} direction={outstanding.length ? "down" : "up"} accent={outstanding.length ? "var(--orange)" : "var(--green)"} />
+        <Kpi label={<T k="ci.kpi.tanker" />} icon="truck" value={activeTanker ? 1 : 0} delta={activeTanker ? activeTanker.status.toLowerCase() : "no active booking"} direction="flat" accent="var(--sky)" />
+        <Kpi label={<T k="ci.kpi.sla" />} icon="timer" value={`${myComplaints.length ? Math.round(((myComplaints.length - active.length) / myComplaints.length) * 100) : 100}%`} delta={`${myComplaints.length - active.length}/${myComplaints.length} closed in SLA`} direction="up" accent="var(--green)" />
       </div>
 
       <div className="grid g-23" style={{ marginBottom: 18 }}>

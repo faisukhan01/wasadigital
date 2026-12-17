@@ -72,14 +72,14 @@ export default async function AdminDashboard() {
       />
 
       <div className="kpi-strip">
-        <Kpi label={<T k="ad.kpi.open" />} value={open} delta={<span className="inline-flex items-center gap-1"><Icon name="alert-triangle" className="!w-3 !h-3" /> {breach} SLA breach</span>} direction="down" accent="var(--orange)" />
-        <Kpi label={<T k="ad.kpi.critical" />} value={criticalOpen} delta={`of ${open} open`} direction="flat" accent="var(--danger)" />
-        <Kpi label={<T k="ad.kpi.avg" />} value={`${avgH}h`} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-down" className="!w-3 !h-3" /> −6h vs last month</span>} direction="up" accent="var(--green)" />
-        <Kpi label={<T k="ad.kpi.supply" />} value={<>8.4<span style={{ fontSize: 13 }}>h/day</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-up" className="!w-3 !h-3" /> +0.6h this week</span>} direction="up" accent="var(--sky)" />
-        <Kpi label={<T k="ad.kpi.wells" />} value={<> {online}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{wells.length}</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="plug" className="!w-3 !h-3" /> {offline} offline/fault</span>} direction="down" accent="var(--blue)" />
-        <Kpi label={<T k="ad.kpi.tankers" />} value={<>{inField}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{tankers.length}</span></>} delta={`${tripsToday} trips today`} direction="flat" accent="var(--warn)" />
-        <Kpi label={<T k="ad.kpi.collection" />} value={`${collection}%`} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-up" className="!w-3 !h-3" /> +2.1% MoM</span>} direction="up" accent="var(--green)" />
-        <Kpi label={<T k="ad.kpi.tests" />} value={<>{testsPassing}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{tests.length}</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="flask-conical" className="!w-3 !h-3" /> 1 E. coli fail</span>} direction="down" accent="var(--navy)" />
+        <Kpi label={<T k="ad.kpi.open" />} icon="inbox" value={open} delta={<span className="inline-flex items-center gap-1"><Icon name="alert-triangle" className="!w-3 !h-3" /> {breach} SLA breach</span>} direction="down" accent="var(--orange)" />
+        <Kpi label={<T k="ad.kpi.critical" />} icon="alert-octagon" value={criticalOpen} delta={`of ${open} open`} direction="flat" accent="var(--danger)" />
+        <Kpi label={<T k="ad.kpi.avg" />} icon="timer" value={`${avgH}h`} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-down" className="!w-3 !h-3" /> −6h vs last month</span>} direction="up" accent="var(--green)" />
+        <Kpi label={<T k="ad.kpi.supply" />} icon="clock-8" value={<>8.4<span style={{ fontSize: 13 }}>h/day</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-up" className="!w-3 !h-3" /> +0.6h this week</span>} direction="up" accent="var(--sky)" />
+        <Kpi label={<T k="ad.kpi.wells" />} icon="plug" value={<> {online}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{wells.length}</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="plug" className="!w-3 !h-3" /> {offline} offline/fault</span>} direction="down" accent="var(--blue)" />
+        <Kpi label={<T k="ad.kpi.tankers" />} icon="truck" value={<>{inField}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{tankers.length}</span></>} delta={`${tripsToday} trips today`} direction="flat" accent="var(--warn)" />
+        <Kpi label={<T k="ad.kpi.collection" />} icon="circle-dollar-sign" value={`${collection}%`} delta={<span className="inline-flex items-center gap-1"><Icon name="trending-up" className="!w-3 !h-3" /> +2.1% MoM</span>} direction="up" accent="var(--green)" />
+        <Kpi label={<T k="ad.kpi.tests" />} icon="flask-conical" value={<>{testsPassing}<span style={{ fontSize: 13, color: "var(--muted)" }}>/{tests.length}</span></>} delta={<span className="inline-flex items-center gap-1"><Icon name="flask-conical" className="!w-3 !h-3" /> 1 E. coli fail</span>} direction="down" accent="var(--navy)" />
       </div>
 
       <div className="grid g-23" style={{ marginBottom: 18 }}>

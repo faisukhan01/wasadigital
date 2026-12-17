@@ -40,14 +40,17 @@ export function Empty({ icon, title, body, children }: { icon: string; title: st
   );
 }
 
-export function Kpi({ label, value, delta, direction, accent }: {
-  label: React.ReactNode; value: React.ReactNode; delta?: React.ReactNode; direction?: "up" | "down" | "flat"; accent?: string;
+export function Kpi({ label, value, delta, direction, accent, icon }: {
+  label: React.ReactNode; value: React.ReactNode; delta?: React.ReactNode; direction?: "up" | "down" | "flat"; accent?: string; icon?: string;
 }) {
   return (
     <div className="kpi" style={{ "--kc": accent } as React.CSSProperties}>
-      <div className="lbl">{label}</div>
-      <div className="val num">{value}</div>
-      {delta ? <div className={cn("delta", direction)}>{delta}</div> : null}
+      {icon ? <span className="kico"><Icon name={icon} /></span> : null}
+      <div style={{ minWidth: 0 }}>
+        <div className="lbl">{label}</div>
+        <div className="val num">{value}</div>
+        {delta ? <div className={cn("delta", direction)}>{delta}</div> : null}
+      </div>
     </div>
   );
 }
