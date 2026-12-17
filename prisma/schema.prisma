@@ -3,7 +3,8 @@
 // water quality lab, GIS asset registry, field crews and work orders.
 
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
   // native: local dev (RHEL-like sandbox) · rhel-openssl-3.0.x: Vercel serverless runtime
   binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }

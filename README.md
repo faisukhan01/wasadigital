@@ -176,9 +176,18 @@ flowchart LR
     AI -- "recommendations reviewed by engineers" --> A
 ```
 
-**Deploying on Vercel** — import the repository; the Next.js build is auto-detected. Reads serve from
-the committed SQLite file. Mutations write to the local filesystem, which is read-only on serverless —
-point `DATABASE_URL` at a hosted Postgres (schema is portable) for persistent writes in production.
+**Deploying on Vercel** — import the repository; the Next.js build is auto-detected. The database runs on
+Turso (hosted libSQL) through the `@prisma/adapter-libsql` driver adapter. Set two environment variables in
+Vercel → Settings → Environment Variables (Production, Preview and Development), then redeploy:
+
+| Key | Value |
+|---|---|
+| `TURSO_DATABASE_URL` | `libsql://…turso.io` |
+| `TURSO_AUTH_TOKEN` | Turso database token |
+
+Local development falls back to the seeded `prisma/dev.db` (`file:./dev.db`) when the Turso variables are
+absent, so `npm run dev` works offline. Schema changes: `npx prisma db push` against the file database,
+then re-seed Turso.
 
 ## The Ask
 

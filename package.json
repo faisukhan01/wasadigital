@@ -2,7 +2,7 @@
   "name": "wasa-digital",
   "version": "1.0.0",
   "private": true,
-  "description": "WASA Digital \u2014 the integrated digital platform of the Water & Sanitation Agency, Lahore",
+  "description": "WASA Digital — the integrated digital platform of the Water & Sanitation Agency, Lahore",
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
@@ -14,6 +14,8 @@
     "db:reset": "prisma db push --force-reset && node prisma/seed.mjs"
   },
   "dependencies": {
+    "@libsql/client": "^0.8.1",
+    "@prisma/adapter-libsql": "^5.22.0",
     "@prisma/client": "5.22.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
