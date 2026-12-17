@@ -6,10 +6,10 @@ import { Icon } from "@/components/ui/icon";
 import { Emblem } from "@/components/brand/emblem";
 
 const NAV = [
-  { href: "/#services", label: "Services" },
-  { href: "/#why", label: "The Shift" },
+  { href: "/#platform", label: "Platform" },
   { href: "/#portals", label: "Portals" },
-  { href: "/#about", label: "Field Work" },
+  { href: "/#how", label: "How it works" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export function SiteHeader() {
@@ -17,23 +17,20 @@ export function SiteHeader() {
   const [menu, setMenu] = useState(false);
   const [lang, setLang] = useState<"en" | "ur">("en");
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 40);
+    const onScroll = () => setSolid(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
-    const h1 = document.getElementById("heroTitle");
-    const ur = document.getElementById("heroUrdu");
-    if (!h1 || !ur) return;
+    const g = document.getElementById("heroGrad");
+    if (!g) return;
     if (lang === "ur") {
-      h1.innerHTML = "لاہور کا پانی — <em>ایک مربوط نظام</em>";
-      ur.textContent = "Lahore's water — one connected system.";
-      h1.dir = "rtl";
+      g.textContent = "ایک ہی اسکرین پر";
+      g.setAttribute("lang", "ur");
     } else {
-      h1.innerHTML = "The river, the city, and <em>every pipe between.</em>";
-      ur.textContent = "لاہور کا پانی — اب ایک مربوط نظام";
-      h1.dir = "ltr";
+      g.textContent = "on one screen.";
+      g.removeAttribute("lang");
     }
   }, [lang]);
   return (
@@ -52,8 +49,8 @@ export function SiteHeader() {
         </div>
         <div className="header-actions">
           <span className="helpline-chip"><Icon name="phone-call" /> Helpline <b className="num">13551</b></span>
-          <Link className="btn btn-mint btn-sm" href="/register">Create account</Link>
-          <Link className="btn btn-on-dark btn-sm" href="/signin"><Icon name="log-in" /> Sign in</Link>
+          <Link className="btn btn-ghost btn-sm" href="/register">Create account</Link>
+          <Link className="btn btn-primary btn-sm" href="/signin"><Icon name="log-in" /> Sign in</Link>
           <button className="mobile-menu-btn" onClick={() => setMenu(!menu)} aria-label="Menu" type="button"><Icon name="menu" /></button>
         </div>
       </div>

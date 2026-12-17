@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 
-function CountUp({ target }: { target: number }) {
+export function CountUp({ target }: { target: number }) {
   const [v, setV] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -28,64 +28,83 @@ function CountUp({ target }: { target: number }) {
   return <span ref={ref}>{v.toLocaleString()}</span>;
 }
 
-export function Hero({ stats }: { stats: [number, number, number, number] }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [fallback, setFallback] = useState(false);
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    const onErr = () => setFallback(true);
-    v.addEventListener("error", onErr);
-    v.play().catch(() => {}); // autoplay-policy: muted+playsinline covers most browsers
-    return () => v.removeEventListener("error", onErr);
-  }, []);
+export type FeedItem = { label: string; kind: string; when: string; tone: "good" | "warn" | "info" };
+const TONE = { good: "#159947", warn: "#F59E0B", info: "#0A6CFF" } as const;
+
+export function Hero({ stats, towns, feed }: {
+  stats: { value: number; label: string; delta: string; dir: "up" | "down" | "flat"; icon: string }[];
+  towns: { name: string; count: number; max: number }[];
+  feed: FeedItem[];
+}) {
   return (
-    <section className="hero grain" id="top">
-      <div className="hero-video">
-        {fallback ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="poster" src="/media/hero_poster.jpg" alt="Aerial view of a river running through the city — the water WASA manages" />
-        ) : (
-          <video ref={videoRef} autoPlay muted loop playsInline preload="metadata" poster="/media/hero_poster.jpg">
-            <source src="/media/hero.mp4" type="video/mp4" />
-          </video>
-        )}
-      </div>
-      <div className="container hero-inner">
-        <div className="hero-kicker">Water &amp; Sanitation Agency — Government of Punjab</div>
-        <h1 id="heroTitle">The river, the city, and <em>every pipe between.</em></h1>
-        <div className="hero-sub-row">
+    <section className="hero" id="top">
+      <div className="blob blob-1" />
+      <div className="blob blob-2" />
+      <div className="blob blob-3" />
+      <div className="dotgrid" />
+      <div className="container">
+        <div className="hero-center">
+          <span className="hero-pill"><span className="p-dot" /> Government of Punjab · Smart Water Mission</span>
+          <h1>Lahore&apos;s water, finally <span className="grad-text" id="heroGrad">on one screen.</span></h1>
           <p className="hero-sub">
-            WASA Digital puts the complaint cell, billing, tanker dispatch and the entire water
-            network of Lahore on one operating system — every connection, tube well and filtration
-            plant recorded, tracked and resolved on time.
+            WASA Digital runs the complaint cell, billing, tanker dispatch, water quality and the
+            GIS network of all eleven towns — live, tracked, and resolved on time.
           </p>
-          <div className="hero-urdu" id="heroUrdu" lang="ur" dir="rtl">لاہور کا پانی — اب ایک مربوط نظام</div>
+          <div className="hero-ctas">
+            <Link className="btn btn-primary btn-lg" href="/register"><Icon name="flag" /> Register a Complaint</Link>
+            <Link className="btn btn-ghost btn-lg" href="/signin"><Icon name="receipt" /> Pay Your Bill</Link>
+          </div>
+          <div className="hero-trust">
+            <span><Icon name="shield-check" /> Govt of Punjab initiative</span>
+            <span><Icon name="radio" /> 24/7 complaint cell</span>
+            <span><Icon name="phone-call" /> Helpline 13551</span>
+          </div>
         </div>
-        <div className="hero-ctas">
-          <Link className="btn btn-mint btn-lg" href="/signin"><Icon name="flag" /> Register a Complaint</Link>
-          <Link className="btn btn-on-dark btn-lg" href="/signin"><Icon name="receipt" /> Pay Your Bill</Link>
-          <a className="btn btn-outline-dark btn-lg" href="#portals">Explore the Portals <Icon name="arrow-down" /></a>
-        </div>
-        <div className="hero-meta">
-          <span><Icon name="shield-check" /> GOVT OF PUNJAB INITIATIVE</span>
-          <span><Icon name="radio" /> 24/7 COMPLAINT CELL</span>
-          <span><Icon name="phone-call" /> HELPLINE 13551</span>
-        </div>
-      </div>
-      <div className="stat-strip">
-        <div className="container">
-          {[
-            [stats[0], "Tube wells online"],
-            [stats[1], "Complaints resolved today"],
-            [stats[2], "Water tests passed"],
-            [stats[3], "Tanker trips today"],
-          ].map(([v, k], i) => (
-            <div className="stat-cell" key={i}>
-              <div className="v num"><CountUp target={v as number} /></div>
-              <div className="k">{k as string}</div>
+
+        <div className="mock">
+          <div className="sat sat-1"><Icon name="timer" /> SLA <b>26h</b> avg resolution</div>
+          <div className="sat sat-2"><Icon name="flask-conical" /> Water quality <b>94%</b> pass</div>
+          <div className="sat sat-3"><Icon name="droplets" /> <b>{stats[3]?.value ?? 41}</b> tube wells online</div>
+          <div className="mock-card">
+            <div className="mock-bar">
+              <span className="m-dot r" /><span className="m-dot y" /><span className="m-dot g" />
+              <span className="m-title">wasa.lahore / command-dashboard</span>
+              <span className="m-live"><i /> LIVE</span>
             </div>
-          ))}
+            <div className="mock-body">
+              <div className="mock-kpis">
+                {stats.map((s) => (
+                  <div className="mk" key={s.label}>
+                    <div className="l">{s.label}</div>
+                    <div className="v num">{s.value.toLocaleString()}</div>
+                    <div className={`d ${s.dir}`}><Icon name={s.dir === "up" ? "trending-up" : s.dir === "down" ? "trending-down" : "minus"} /> {s.delta}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="mock-grid">
+                <div className="mock-pane">
+                  <div className="mp-head"><b>Complaints by town</b><span>LAST 90 DAYS</span></div>
+                  {towns.map((t) => (
+                    <div className="bar-row" key={t.name}>
+                      <span className="bl">{t.name}</span>
+                      <span className="btrack"><span className="bfill" style={{ width: `${Math.max(6, Math.round((t.count / t.max) * 100))}%` }} /></span>
+                      <span className="bv num">{t.count}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mock-pane">
+                  <div className="mp-head"><b>Live control room</b><span>REAL EVENTS</span></div>
+                  {feed.slice(0, 6).map((f, i) => (
+                    <div className="feed-row" key={i}>
+                      <span className="fdot" style={{ background: TONE[f.tone] }} />
+                      <span className="ft"><b>{f.label}</b> {f.kind}</span>
+                      <span className="fwhen num">{f.when}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -93,7 +112,7 @@ export function Hero({ stats }: { stats: [number, number, number, number] }) {
 }
 
 /** Scroll-reveal wrapper — sections ease in once, then stop observing. */
-export function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+export function Reveal({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -107,32 +126,7 @@ export function Reveal({ children, className = "" }: { children: React.ReactNode
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref} className={`reveal ${className}`}>{children}</div>;
-}
-
-export function Ticker({ items }: { items: { kind: string; label: string; when: string; tone: "good" | "warn" | "info" }[] }) {
-  const colors = { good: "#7FD6C2", warn: "#D98E32", info: "#8FC7BE" } as const;
-  const row = (
-    <>
-      {items.map((it, i) => (
-        <span className="ticker-item" key={i}>
-          <span className="t-dot" style={{ background: colors[it.tone] }} />
-          <b>{it.label}</b>
-          <span>{it.kind}</span>
-          <span className="t-time">{it.when}</span>
-        </span>
-      ))}
-    </>
-  );
-  return (
-    <div className="ticker" aria-label="Live operations feed">
-      <span className="ticker-label"><span className="live-dot" /> Live · Control Room</span>
-      <div className="ticker-track">
-        {row}
-        {row}
-      </div>
-    </div>
-  );
+  return <div ref={ref} className={`reveal ${className}`} style={style}>{children}</div>;
 }
 
 const FAQS = [
