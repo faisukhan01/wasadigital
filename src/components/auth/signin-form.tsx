@@ -17,8 +17,7 @@ export function SignInForm() {
 
   return (
     <div className="auth-card">
-      <div className="auth-card-topbar" aria-hidden="true" />
-      <div className="emblem-wrap"><Emblem size={76} /></div>
+      <div className="emblem-wrap"><Emblem size={68} /></div>
       <h1>Sign in to WASA Digital</h1>
       <p className="sub">One account for the agency&apos;s services in Lahore.</p>
 
@@ -87,8 +86,8 @@ export function SignInForm() {
         </div>
       </div>
 
-      <p style={{ fontSize: 12.5, color: "var(--muted)", textAlign: "center", marginTop: 20 }}>
-        New household in Lahore? <Link href="/register" style={{ fontWeight: 600 }}>Register a connection</Link>
+      <p className="auth-switch">
+        New household in Lahore? <Link href="/register">Create your citizen account →</Link>
       </p>
     </div>
   );

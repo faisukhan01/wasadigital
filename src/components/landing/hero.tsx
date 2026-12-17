@@ -44,7 +44,7 @@ export function Hero({ stats }: { stats: [number, number, number, number] }) {
       <div className="hero-video">
         {fallback ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="poster" src="/media/hero_poster.jpg" alt="Clean water supply — WASA operations" />
+          <img className="poster" src="/media/hero_poster.jpg" alt="WASA crew digging a street to repair a water distribution line" />
         ) : (
           <video ref={videoRef} autoPlay muted loop playsInline preload="metadata" poster="/media/hero_poster.jpg">
             <source src="/media/hero.mp4" type="video/mp4" />
@@ -52,22 +52,22 @@ export function Hero({ stats }: { stats: [number, number, number, number] }) {
         )}
       </div>
       <div className="container hero-inner">
-        <div className="hero-overline"><span className="tribar on-dark" /> Water &amp; Sanitation Agency · Lahore</div>
-        <h1 id="heroTitle">Water for Lahore, managed digitally.</h1>
+        <div className="hero-overline">Water &amp; Sanitation Agency · Government of Punjab</div>
+        <h1 id="heroTitle">Every pipe, every complaint, every bill — one system.</h1>
         <p className="hero-sub" id="heroSub">
-          WASA Digital brings the complaint cell, billing, tanker dispatch and the city&apos;s water network
-          onto one operating system — every connection, complaint, tube well and filtration plant of
+          WASA Digital runs the complaint cell, billing, tanker dispatch and the city&apos;s water
+          network on one operating system — every connection, tube well and filtration plant of
           Lahore recorded, tracked and resolved on time.
         </p>
         <div className="hero-ctas">
-          <Link className="btn btn-on-dark btn-lg" href="/signin"><Icon name="flag" /> <span id="heroCta1">Register a Complaint</span></Link>
+          <Link className="btn btn-aqua btn-lg" href="/signin"><Icon name="flag" /> <span id="heroCta1">Register a Complaint</span></Link>
           <Link className="btn btn-on-dark btn-lg" href="/signin"><Icon name="receipt" /> Pay Your Bill</Link>
-          <a className="btn btn-outline-dark btn-lg" href="#portals"><Icon name="layout-dashboard" /> Explore Portals</a>
+          <a className="btn btn-outline-dark btn-lg" href="#portals"><Icon name="layout-dashboard" /> Explore the Portals</a>
         </div>
         <div className="hero-meta">
           <span><Icon name="shield-check" /> Government of Punjab initiative</span>
           <span><Icon name="radio" /> 24/7 complaint cell</span>
-          <span><Icon name="calendar-clock" /> Launching December 2026</span>
+          <span><Icon name="phone-call" /> Helpline 13551</span>
         </div>
       </div>
       <div className="stat-strip">

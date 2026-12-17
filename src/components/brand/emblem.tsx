@@ -1,8 +1,7 @@
-/** WASA emblem — faithful SVG recreation of the official agency logo (deck, image1.png).
- *  The gear ring rotates once every 12 seconds like a running machine;
- *  paused under prefers-reduced-motion. Server-safe. */
-export function Emblem({ size = 28, spin = true }: { size?: number; spin?: boolean }) {
-  const uid = `wg${size}${spin ? "s" : "n"}`;
+/** WASA emblem — faithful SVG recreation of the official agency logo.
+ *  Static by design: a municipal emblem shouldn't spin. Server-safe. */
+export function Emblem({ size = 28 }: { size?: number; spin?: boolean }) {
+  const uid = `wg${size}`;
   return (
     <svg
       viewBox="0 0 100 118"
@@ -20,13 +19,11 @@ export function Emblem({ size = 28, spin = true }: { size?: number; spin?: boole
           <circle cx="50" cy="50" r="26" />
         </clipPath>
       </defs>
-      <g className={spin ? "wasa-gear-ring" : undefined}>
-        <circle cx="50" cy="50" r="36" fill="none" stroke="#9EAAB6" strokeWidth="8" />
-        <g fill="#9EAAB6">
-          {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((a) => (
-            <rect key={a} x="46" y="4" width="8" height="14" rx="2.5" transform={`rotate(${a} 50 50)`} />
-          ))}
-        </g>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#9EAAB6" strokeWidth="8" />
+      <g fill="#9EAAB6">
+        {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((a) => (
+          <rect key={a} x="46" y="4" width="8" height="14" rx="2.5" transform={`rotate(${a} 50 50)`} />
+        ))}
       </g>
       <circle cx="50" cy="50" r="26" fill="#0A3B82" />
       <g clipPath={`url(#${uid}-clip)`} stroke="#FFFFFF" strokeWidth="3.2" fill="none">
@@ -43,7 +40,7 @@ export function Emblem({ size = 28, spin = true }: { size?: number; spin?: boole
       <ellipse cx="44.6" cy="31" rx="2.8" ry="5" fill="#FFFFFF" opacity=".5" transform="rotate(-18 44.6 31)" />
       <text
         x="50" y="112" textAnchor="middle"
-        fontFamily="var(--font-sora), sans-serif" fontWeight="800" fontSize="16.5"
+        fontFamily="var(--font-display), sans-serif" fontWeight="800" fontSize="16.5"
         letterSpacing="1.5" fill="#0099C8"
       >
         WASA
@@ -53,7 +50,7 @@ export function Emblem({ size = 28, spin = true }: { size?: number; spin?: boole
 }
 
 /** Square mark for favicons / tight spaces (no wordmark). */
-export function EmblemMark({ size = 28, spin = false }: { size?: number; spin?: boolean }) {
+export function EmblemMark({ size = 28 }: { size?: number; spin?: boolean }) {
   const uid = `wm${size}`;
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label="WASA">
@@ -63,13 +60,11 @@ export function EmblemMark({ size = 28, spin = false }: { size?: number; spin?: 
           <stop offset="0" stopColor="#00A8DC" /><stop offset="1" stopColor="#0086B8" />
         </linearGradient>
       </defs>
-      <g className={spin ? "wasa-gear-ring wasa-spin-slow" : undefined}>
-        <circle cx="50" cy="52" r="30" fill="none" stroke="#9EAAB6" strokeWidth="7" />
-        <g fill="#9EAAB6">
-          {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((a) => (
-            <rect key={a} x="47" y="12" width="7" height="12" rx="2.2" transform={`rotate(${a} 50 52)`} />
-          ))}
-        </g>
+      <circle cx="50" cy="52" r="30" fill="none" stroke="#9EAAB6" strokeWidth="7" />
+      <g fill="#9EAAB6">
+        {[0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((a) => (
+          <rect key={a} x="47" y="12" width="7" height="12" rx="2.2" transform={`rotate(${a} 50 52)`} />
+        ))}
       </g>
       <circle cx="50" cy="52" r="22" fill="#0A3B82" />
       <g clipPath={`url(#${uid}-clip)`} stroke="#FFFFFF" strokeWidth="2.8" fill="none">

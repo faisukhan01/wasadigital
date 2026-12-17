@@ -30,10 +30,9 @@ export function RegisterForm() {
 
   return (
     <div className="auth-card">
-      <div className="auth-card-topbar" aria-hidden="true" />
-      <div className="emblem-wrap"><Emblem size={76} /></div>
-      <h1>Register your connection</h1>
-      <p className="sub">Create your citizen account with the connection you already hold.</p>
+      <div className="emblem-wrap"><Emblem size={68} /></div>
+      <h1>Create your citizen account</h1>
+      <p className="sub">Register with the water connection you already hold.</p>
 
       {state.error ? (
         <div className="auth-error show" role="alert">
@@ -88,8 +87,8 @@ export function RegisterForm() {
           {pending ? "Creating account…" : "Create Citizen Account"}
         </button>
       </form>
-      <p style={{ fontSize: 12.5, color: "var(--muted)", textAlign: "center", marginTop: 16 }}>
-        Already registered? <Link href="/signin" style={{ fontWeight: 600 }}>Sign in</Link>
+      <p className="auth-switch">
+        Already registered? <Link href="/signin">Sign in instead</Link>
       </p>
     </div>
   );

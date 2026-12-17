@@ -36,7 +36,7 @@ export function PortalShell({
     <div className={`shell ${collapsed ? "collapsed" : ""}`}>
       <aside className="sidebar">
         <div className="side-head">
-          <Emblem size={28} />
+          <Emblem size={40} />
           <span className="wordmark">WASA Digital<small>{ROLE_META[role]}</small></span>
         </div>
         <nav aria-label={ROLE_META[role]}>

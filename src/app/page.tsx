@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { SiteHeader } from "@/components/landing/site-header";
 import { Hero, Reveal, FaqList } from "@/components/landing/hero";
 import { Icon } from "@/components/ui/icon";
+import { Emblem } from "@/components/brand/emblem";
 
 export const dynamic = "force-dynamic";
 
@@ -46,9 +47,9 @@ export default async function LandingPage() {
   ];
 
   const portals = [
-    { icon: "home", color: "var(--blue)", title: "Citizen Portal", aud: "Households — clean, WhatsApp-era-simple self-service", items: ["Lodge complaints with a guided form and live SLA countdown", "View, pay and download bills; print receipts", "Book tankers and track delivery to your street", "Read your locality's latest lab water results"], route: "/citizen" },
+    { icon: "home", color: "var(--aqua)", title: "Citizen Portal", aud: "Households — clean, WhatsApp-era-simple self-service", items: ["Lodge complaints with a guided form and live SLA countdown", "View, pay and download bills; print receipts", "Book tankers and track delivery to your street", "Read your locality's latest lab water results"], route: "/citizen", register: true },
     { icon: "hard-hat", color: "var(--orange)", title: "Field Crew Portal", aud: "Line-men, valve-men, meter readers — fast & task-driven", items: ["Today's route ordered by priority with SLA timers", "Accept → en route → on-site → resolved, on mobile", "Close jobs with photo evidence and materials used", "Enter meter readings; anomalies flag automatically"], route: "/crew" },
-    { icon: "satellite-dish", color: "var(--navy)", title: "Officer Command Portal", aud: "SDOs, XENs, control room — dense, live, operational", items: ["Command dashboard: KPIs, live feed, town heat map", "Triage queue with bulk assign, reassign and escalate", "GIS registry of tube wells, plants, pipelines, valves", "Billing runs, quality lab, fleet, flood control room"], route: "/admin" },
+    { icon: "satellite-dish", color: "var(--royal, #0A3B82)", title: "Officer Command Portal", aud: "SDOs, XENs, control room — dense, live, operational", items: ["Command dashboard: KPIs, live feed, town heat map", "Triage queue with bulk assign, reassign and escalate", "GIS registry of tube wells, plants, pipelines, valves", "Billing runs, quality lab, fleet, flood control room"], route: "/admin" },
   ];
 
   const initiatives = [
@@ -60,16 +61,6 @@ export default async function LandingPage() {
 
   return (
     <>
-      <div className="utility-strip">
-        <div className="container">
-          <div>Government of Punjab · Housing, Urban Development &amp; Public Health Engineering Department</div>
-          <div className="right">
-            <span className="helpline hide-sm"><Icon name="phone-call" /> Complaint Helpline <b className="num">13551</b></span>
-            <span><Icon name="map-pin" className="!w-[13px] !h-[13px]" /> Lahore, Punjab</span>
-          </div>
-        </div>
-      </div>
-
       <SiteHeader />
       <Hero stats={[wellsOnline, resolvedToday + 14, testsPassed, tripsToday]} />
 
@@ -77,13 +68,14 @@ export default async function LandingPage() {
       <section className="l-section alt" id="services">
         <div className="container">
           <Reveal className="section-head">
-            <div className="overline"><span className="tribar" /> Services</div>
+            <div className="overline">Services</div>
             <h2>Six services, one counter — open every hour of the year.</h2>
             <p>What used to mean a visit to the complaint cell and a paper challan is now a record in WASA Digital, handled by the responsible SDO formation within a defined SLA.</p>
           </Reveal>
           <div className="services-grid">
-            {services.map((s) => (
+            {services.map((s, i) => (
               <Reveal className="service-card" key={s.title}>
+                <span className="service-idx num">{String(i + 1).padStart(2, "0")}</span>
                 <div className="service-icon"><Icon name={s.icon} /></div>
                 <h3>{s.title}</h3>
                 <p>{s.body}</p>
@@ -98,7 +90,7 @@ export default async function LandingPage() {
       <section className="l-section" id="why">
         <div className="container">
           <Reveal className="section-head">
-            <div className="overline"><span className="tribar" /> Why WASA Digital</div>
+            <div className="overline">Why WASA Digital</div>
             <h2>Our cities have water problems. They also have a management problem.</h2>
             <p>Urban flooding, ageing pipelines, declining groundwater and overflowing drains are operational failures of information as much as infrastructure. WASA Digital replaces the paper cell, the untracked dispatch and the invisible network with one record.</p>
           </Reveal>
@@ -136,14 +128,14 @@ export default async function LandingPage() {
       <section className="l-section alt" id="portals">
         <div className="container">
           <Reveal className="section-head">
-            <div className="overline"><span className="tribar" /> How it works</div>
+            <div className="overline">How it works</div>
             <h2>Three portals, one operating system.</h2>
             <p>The same database serves the household, the field crew and the control room — a complaint lodged at midnight is on a crew&apos;s route by morning and on the XEN&apos;s dashboard by breakfast.</p>
           </Reveal>
           <div className="portals-grid">
             {portals.map((p) => (
               <Reveal className="portal-card" key={p.title}>
-                <div className="portal-head">
+                <div className="portal-head" style={{ "--pc": p.color } as React.CSSProperties}>
                   <span className="pico" style={{ background: p.color }}><Icon name={p.icon} /></span>
                   <div><h3>{p.title}</h3><div className="aud">{p.aud}</div></div>
                 </div>
@@ -152,7 +144,12 @@ export default async function LandingPage() {
                 </div>
                 <div className="portal-foot">
                   <span className="route">{p.route}</span>
-                  <Link className="btn btn-ghost btn-sm" href="/signin">Sign in <Icon name="arrow-right" /></Link>
+                  <span style={{ display: "flex", gap: 8 }}>
+                    {p.register ? (
+                      <Link className="btn btn-ghost btn-sm" href="/register">Create account</Link>
+                    ) : null}
+                    <Link className="btn btn-primary btn-sm" href="/signin">Sign in <Icon name="arrow-right" /></Link>
+                  </span>
                 </div>
               </Reveal>
             ))}
@@ -164,7 +161,7 @@ export default async function LandingPage() {
       <section className="l-section" id="about">
         <div className="container">
           <Reveal className="section-head">
-            <div className="overline"><span className="tribar" /> Initiatives</div>
+            <div className="overline">Field work</div>
             <h2>On the ground, this year.</h2>
             <p>Four programmes the agency is running across Lahore&apos;s towns, each tracked in WASA Digital from the control room to the street.</p>
           </Reveal>
@@ -187,9 +184,7 @@ export default async function LandingPage() {
       {/* ---- the ask ---- */}
       <section className="numbers-band">
         <div className="container">
-          <div className="overline" style={{ display: "inline-flex", alignItems: "center", gap: 10, fontSize: 12, fontWeight: 700, letterSpacing: ".13em", textTransform: "uppercase", color: "#9FC3E8", marginBottom: 26 }}>
-            <span className="tribar on-dark" /> The Ask
-          </div>
+          <div className="overline" style={{ color: "#7FCDE8" }}>The Ask</div>
           <div className="grid">
             <div className="cell"><div className="v num">PKR 5M</div><div className="k">investment requested</div></div>
             <div className="cell"><div className="v num">10%</div><div className="k">equity offered</div></div>
@@ -207,7 +202,7 @@ export default async function LandingPage() {
       <section className="l-section alt" id="faq">
         <div className="container">
           <Reveal className="section-head">
-            <div className="overline"><span className="tribar" /> Frequently asked</div>
+            <div className="overline">Frequently asked</div>
             <h2>Questions citizens and officers ask us.</h2>
           </Reveal>
           <FaqList />
@@ -218,8 +213,7 @@ export default async function LandingPage() {
         <div className="container top">
           <div className="about">
             <Link className="brand" href="/">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/wasa-logo-original.png" alt="WASA Lahore emblem" width={40} style={{ borderRadius: 8 }} />
+              <Emblem size={46} />
               <span className="wordmark">WASA Digital<small>Water &amp; Sanitation Agency, Lahore</small></span>
             </Link>
             <p>The integrated digital platform of the Water &amp; Sanitation Agency, Lahore — a Government of Punjab initiative under the Housing, Urban Development &amp; Public Health Engineering Department, replacing the paper complaint cell, manual billing and untracked tanker dispatch with one operating system.</p>
@@ -234,7 +228,7 @@ export default async function LandingPage() {
               <li><Link href="/signin">Citizen Portal</Link></li>
               <li><Link href="/signin">Field Crew Portal</Link></li>
               <li><Link href="/signin">Officer Command Portal</Link></li>
-              <li><Link href="/register">Register a new connection</Link></li>
+              <li><Link href="/register">Create citizen account</Link></li>
             </ul>
           </div>
           <div>

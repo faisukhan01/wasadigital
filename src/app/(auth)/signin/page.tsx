@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import { SignInForm } from "@/components/auth/signin-form";
 import { Emblem } from "@/components/brand/emblem";
+import { Icon } from "@/components/ui/icon";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -12,16 +12,26 @@ export default async function SignInPage() {
   if (session) redirect(`/${session.role}`);
   return (
     <div className="auth-page">
-      <span className="auth-backdrop-gear"><Emblem size={640} spin={false} /></span>
-      <svg className="auth-waterlines" viewBox="0 0 520 300" fill="none" aria-hidden="true">
-        {[60, 120, 180, 240].map((y) => (
-          <path key={y} d={`M0 ${y} Q65 ${y - 20} 130 ${y} T260 ${y} T390 ${y} T520 ${y}`} stroke="#003366" strokeWidth="1.2" />
-        ))}
-      </svg>
-      <div className="auth-wrap">
+      <aside className="auth-side">
+        <div>
+          <div className="brand">
+            <Emblem size={44} />
+            <span className="wordmark">WASA Digital<small>Water &amp; Sanitation Agency · Lahore</small></span>
+          </div>
+        </div>
+        <p className="statement">The city&apos;s water — <em>seen, managed, delivered.</em></p>
+        <ul className="auth-points">
+          <li><Icon name="siren" /> Lodge a complaint and watch the SLA clock until the crew closes it.</li>
+          <li><Icon name="receipt" /> Bills generated from your own meter reading — pay in two taps.</li>
+          <li><Icon name="truck" /> Tanker booked today, tracked to your street before evening.</li>
+        </ul>
+        <div className="auth-side-foot">
+          <Icon name="phone-call" /> Complaint Helpline <b>13551</b> · Government of Punjab
+        </div>
+      </aside>
+      <main className="auth-main">
         <SignInForm />
-      </div>
-      <div className="auth-foot">© 2026 WASA · Government of Punjab — Housing, Urban Development &amp; Public Health Engineering Department</div>
+      </main>
     </div>
   );
 }
